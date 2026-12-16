@@ -1,11 +1,15 @@
 .leaflet-control-radaripma {
+    --radaripma-accent: #1253a4;
+    --radaripma-track: #f1f0ee;
+    --radaripma-slider-width: 120px;
+    --radaripma-gap: 6px;
 }
 
 .leaflet-control-radaripma-active {
     width: auto;
     height: auto;
     background-color: #fff;
-    padding: 10px 19px 4px 7px;
+    padding: 8px 15px 4px 6px;
 }
 
 .leaflet-control-radaripma-active a.leaflet-control-radaripma-button {
@@ -20,19 +24,56 @@
 
 .leaflet-control-radaripma-opacityslider,
 .leaflet-control-radaripma-positionslider,
-.leaflet-control-radaripma-label {
+.leaflet-control-radaripma-label,
+.leaflet-control-radaripma-timestamp {
     display: block;
     clear: both;
-    margin-top: 15px;
+    margin-top: var(--radaripma-gap);
 }
 
 .leaflet-control-radaripma-timestamp {
     text-align: center;
-    margin: auto;
-    clear: both;
-    margin-top: 15px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
+/* ---------- Sliders ---------- */
+.leaflet-control-radaripma-active input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    width: var(--radaripma-slider-width);
+    height: 10px;
+    margin: var(--radaripma-gap) 0 0;
+    padding: 1px 2px;
+    border: none;
+    border-radius: 30px;
+    background: var(--radaripma-track);
+    outline: none;
+    accent-color: var(--radaripma-accent);
+}
+
+.leaflet-control-radaripma-active input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 15px;
+    height: 18px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--radaripma-accent);
+    cursor: pointer;
+}
+
+.leaflet-control-radaripma-active input[type="range"]::-moz-range-thumb {
+    width: 15px;
+    height: 18px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--radaripma-accent);
+    cursor: pointer;
+}
+
+/* ---------- Botão de fechar ---------- */
 .leaflet-control-radaripma-close {
     position: absolute;
     right: 3px;
@@ -57,14 +98,10 @@
     background-color: #333;
 }
 
-.leaflet-control-radaripma-close:before {
-    transform: rotate(45deg);
-}
+.leaflet-control-radaripma-close:before { transform: rotate(45deg); }
+.leaflet-control-radaripma-close:after  { transform: rotate(-45deg); }
 
-.leaflet-control-radaripma-close:after {
-    transform: rotate(-45deg);
-}
-
+/* ---------- Botão do controlo ---------- */
 .leaflet-control-radaripma a.leaflet-control-radaripma-button {
     background: #fff url(images/radaripma.png) no-repeat 0 0;
     background-size: 26px 26px;
@@ -74,8 +111,7 @@
     background-position: 2px 2px;
 }
 
-@media (-webkit-min-device-pixel-ratio:2),
-(min-resolution:192dpi) {
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
     .leaflet-control-radaripma a {
         background-image: url(images/radaripma@2x.png);
     }
