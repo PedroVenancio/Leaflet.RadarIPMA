@@ -238,7 +238,7 @@ L.Control.Radaripma = L.Control.extend({
     },
 
     setOpacity: function (e) {
-        this.options.opacity = e.srcElement.value / 100;
+        this.options.opacity = e.target.value / 100;
         const current = this.timestamps[this.animationPosition];
         if (current && this.radarLayers[current.filename]) {
             this.radarLayers[current.filename].setOpacity(this.options.opacity);
@@ -247,7 +247,7 @@ L.Control.Radaripma = L.Control.extend({
 
     setPosition: function (e) {
         this.stop();
-        this.showFrame(parseInt(e.srcElement.value));
+        this.showFrame(parseInt(e.target.value));
     },
 
     stop: function () {
