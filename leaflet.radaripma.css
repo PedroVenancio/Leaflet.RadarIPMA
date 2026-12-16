@@ -1,4 +1,5 @@
 .leaflet-control-radaripma {
+    --radaripma-accent: #1253a4;
     --radaripma-track: #f1f0ee;
     --radaripma-slider-width: 120px;
     --radaripma-gap: 6px;
@@ -49,6 +50,28 @@
     border-radius: 30px;
     background: var(--radaripma-track);
     outline: none;
+}
+
+.leaflet-control-radaripma-active input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #999;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+}
+
+.leaflet-control-radaripma-active input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #999;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
 }
 
 /* ---------- Botão de fechar ---------- */
